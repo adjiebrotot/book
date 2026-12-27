@@ -1,0 +1,187 @@
+# Every word the layouts show, per language. Pages bring their own words.
+# [title], [author], [year], [problem] and [source] are filled in by the layouts.
+en:
+  locale: en_US
+  name: English
+  short: EN
+  title: "Adjie Brobooks"
+  tagline: "ideas that shape my mind"
+  home_title: "Adjie Brobooks: Book Summaries and Frameworks"
+  description: "Book summaries and frameworks by Adjie Brotosukmono: one page per book, with a mindmap, the key terms, every chapter in short and a personal take in its own box."
+  skip: Skip to content
+  home: Home
+  all: All
+  books: Book summaries
+  books_short: Books
+  books_latest: Latest book summaries
+  books_all: All book summaries
+  books_desc: "One page per book: a book card, a mindmap, the author's key terms and the idea of every chapter in short, with my own opinion in a separate box."
+  frameworks: Frameworks
+  frameworks_latest: Latest frameworks
+  frameworks_all: All frameworks
+  frameworks_desc: "One core concept per page, drawn as one picture, with a short explanation and example use cases."
+  none_books: "No book summaries here yet. Check back soon."
+  none_frameworks: "No frameworks here yet. Check back soon."
+  by: By
+  by_author: "by [author]"
+  reviewed_by: Reviewed by
+  written_by: Written by
+  published: Published
+  updated: Updated
+  min_read: min read
+  contents: Contents
+  # A book page
+  book_h1: Summary and review
+  book_lede: "A chapter-by-chapter summary and review of [title] by [author], first published in [year]."
+  book_lede_no_year: "A chapter-by-chapter summary and review of [title] by [author]."
+  book_seo_title: "[title] by [author]: Summary and Review"
+  book_seo_desc: "A chapter-by-chapter summary of [title] by [author]. [problem]"
+  book_note: "This is an independent review. [title] belongs to its author and publisher. If the ideas help you, read the book itself."
+  book_frameworks: Frameworks from this book
+  book_more: More book summaries
+  # A framework page
+  framework: Framework
+  framework_seo_title: "[title]: a Framework from [source]"
+  framework_own_seo_title: "[title]: a Framework"
+  plain_desc: "[title] on one page: the core idea, in a picture and a few words."
+  framework_from: From the book
+  framework_own: From my own thinking
+  framework_books: The book behind it
+  framework_read_book: Read the summary
+  framework_more: More frameworks
+  # What the pages of the book-summary repo call these parts (read by the layouts, keep in step with it)
+  part_problem: Problem
+  part_glossary: glossary
+  box_opinion: My opinion
+  # Lists
+  filter_label: Filter by genre
+  filter_all: All genres
+  search: Search by title or author
+  search_none: "Nothing matches. Try another word."
+  # Home page
+  how_title: How this site works
+  how:
+    - q: What is on a book page?
+      a: "One page per book: a book card, a mindmap, the author's key terms and a summary of every chapter. The pictures are drawn for this site."
+    - q: Which part is the book, and which part is my opinion?
+      a: "The main text holds the book's ideas in my own words. What I think of it sits in a box labelled My opinion, and an example or a figure from outside the book in a box labelled Context."
+    - q: What is a framework?
+      a: "One core concept from a book, or from my own thinking, on one page: a picture, a short explanation and example use cases. A framework from a book links back to its summary."
+    - q: Does a summary replace the book?
+      a: "No. It helps you decide whether a book is worth reading, and remember it afterwards. The author's stories, evidence and full argument are in the book itself."
+  ad_label: Advertisement
+  read_in: Read this in English
+  theme: Switch light or dark theme
+  theme_to_dark: Switch to night
+  theme_to_light: Switch to day
+  sites: "Sections and Adjie's other sites"
+  nav_blog: Blog
+  nav_tools: Tools
+  # Drawn by CSS from a data attribute, never page text (as on www).
+  footer_by: by
+  about_author: "Adjie Brotosukmono is an Indonesian senior economics consultant and power system engineer at Mott MacDonald in Perth, Australia. Adjie builds the free calculators at Adjie Brotools, writes a blog, and keeps notes on books here."
+  about_me: About me
+  elsewhere: Elsewhere
+  privacy: Privacy Policy
+  not_found_hand: "oops, wrong shelf"
+  not_found_heading: "This page isn't on the shelf."
+  not_found_lead: "The address doesn't exist, or it moved. Try one of these:"
+  share: Share
+  share_title: Share this page
+  share_facebook: Share to Facebook
+  share_x: Share to X
+  share_linkedin: Share to LinkedIn
+  share_link: Share as link
+  share_link_sub: Copies the link to this page
+  share_copied: Link copied
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+
+id:
+  locale: id_ID
+  name: Bahasa Indonesia
+  short: ID
+  title: "Adjie Brobooks"
+  tagline: "gagasan yang membentuk cara berpikir saya"
+  home_title: "Adjie Brobooks: Ringkasan Buku dan Framework"
+  description: "Ringkasan buku dan framework oleh Adjie Brotosukmono: satu halaman per buku, lengkap dengan peta pikiran, istilah kunci, inti setiap bab, dan pendapat pribadi."
+  skip: Langsung ke konten
+  home: Beranda
+  all: Semua
+  books: Ringkasan buku
+  books_short: Buku
+  books_latest: Ringkasan buku terbaru
+  books_all: Semua ringkasan buku
+  books_desc: "Setiap buku dirangkum dalam satu halaman: kartu buku, peta pikiran, istilah kunci dari penulisnya, dan inti gagasan setiap bab. Pendapat saya ada di kotak terpisah."
+  frameworks: Framework
+  frameworks_latest: Framework terbaru
+  frameworks_all: Semua framework
+  frameworks_desc: "Setiap halaman membahas satu konsep inti lewat satu gambar, penjelasan singkat, dan contoh penerapannya."
+  none_books: "Belum ada ringkasan buku di sini. Nantikan segera."
+  none_frameworks: "Belum ada framework di sini. Nantikan segera."
+  by: Oleh
+  by_author: "karya [author]"
+  reviewed_by: Diulas oleh
+  written_by: Ditulis oleh
+  published: Terbit
+  updated: Diperbarui
+  min_read: menit baca
+  contents: Daftar isi
+  book_h1: Ringkasan dan ulasan
+  book_lede: "Ringkasan dan ulasan buku [title] karya [author] yang terbit pertama kali pada [year], dibahas bab demi bab."
+  book_lede_no_year: "Ringkasan dan ulasan buku [title] karya [author], dibahas bab demi bab."
+  book_seo_title: "Ringkasan Buku [title] karya [author]"
+  book_seo_desc: "Ringkasan buku [title] karya [author], bab demi bab. [problem]"
+  book_note: "Ulasan ini ditulis secara independen. Hak cipta [title] ada pada penulis dan penerbitnya. Kalau gagasannya bermanfaat untukmu, bacalah juga bukunya."
+  book_frameworks: Framework dari buku ini
+  book_more: Ringkasan buku lainnya
+  framework: Framework
+  framework_seo_title: "[title]: Framework dari Buku [source]"
+  framework_own_seo_title: "[title]: Framework"
+  plain_desc: "[title] dalam satu halaman: gagasan intinya lewat gambar dan penjelasan singkat."
+  framework_from: Dari buku
+  framework_own: Dari pemikiran saya sendiri
+  framework_books: Buku yang menjadi sumbernya
+  framework_read_book: Baca ringkasannya
+  framework_more: Framework lainnya
+  part_problem: Masalah
+  part_glossary: glosarium
+  box_opinion: Pendapat saya
+  filter_label: Saring menurut genre
+  filter_all: Semua genre
+  search: Cari judul atau penulis
+  search_none: "Tidak ada yang cocok. Coba kata lain."
+  how_title: Cara membaca situs ini
+  how:
+    - q: Apa saja isi halaman ringkasan buku?
+      a: "Setiap buku punya satu halaman yang berisi kartu buku, peta pikiran, istilah kunci dari penulisnya, dan ringkasan setiap bab. Semua gambarnya dibuat khusus untuk situs ini."
+    - q: Mana yang isi buku dan mana yang pendapat saya?
+      a: "Teks utama berisi gagasan dari buku yang saya tulis ulang dengan kata-kata sendiri. Pendapat saya ada di kotak berlabel Pendapat saya, sedangkan contoh atau data dari luar buku ada di kotak Konteks."
+    - q: Apa itu framework?
+      a: "Satu konsep inti dari sebuah buku, atau dari pemikiran saya sendiri, yang disajikan lewat satu gambar, penjelasan singkat, dan contoh penerapannya. Kalau konsepnya berasal dari buku, halamannya terhubung ke ringkasan buku tersebut."
+    - q: Apakah ringkasan ini menggantikan bukunya?
+      a: "Tidak. Ringkasan membantumu memutuskan apakah sebuah buku layak dibaca, lalu mengingat kembali isinya setelah selesai. Cerita, bukti, dan argumen lengkapnya tetap ada di buku aslinya."
+  ad_label: Iklan
+  read_in: Baca dalam Bahasa Indonesia
+  theme: Ganti tema terang atau gelap
+  theme_to_dark: Ganti ke mode gelap
+  theme_to_light: Ganti ke mode terang
+  sites: "Bagian situs dan situs Adjie yang lain"
+  nav_blog: Blog
+  nav_tools: Tools
+  footer_by: oleh
+  about_author: "Adjie Brotosukmono adalah konsultan ekonomi senior dan insinyur sistem tenaga listrik asal Indonesia di Mott MacDonald, Perth, Australia. Ia membuat kalkulator gratis di Adjie Brotools, menulis blog, dan menyimpan catatan bacaannya di sini."
+  about_me: Tentang saya
+  elsewhere: Tautan lain
+  privacy: Kebijakan Privasi
+  not_found_hand: "ups, salah rak"
+  not_found_heading: "Halaman ini tidak ada di rak."
+  not_found_lead: "Alamatnya gak ada, atau sudah pindah. Coba salah satu tautan ini:"
+  share: Bagikan
+  share_title: Bagikan halaman ini
+  share_facebook: Bagikan ke Facebook
+  share_x: Bagikan ke X
+  share_linkedin: Bagikan ke LinkedIn
+  share_link: Bagikan sebagai tautan
+  share_link_sub: Menyalin tautan halaman ini
+  share_copied: Tautan tersalin
+  months: [Januari, Februari, Maret, April, Mei, Juni, Juli, Agustus, September, Oktober, November, Desember]

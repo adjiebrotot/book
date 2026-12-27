@@ -1,0 +1,83 @@
+{%- comment -%}
+  body: a page's HTML made ready for this site. The Markdown stays as GitHub shows it;
+  what differs here is done in this file alone:
+    1. the language link on its first line goes (the header has one),
+    2. picture paths, relative to the .md file, become the site's own,
+    3. headings go one level down (the page's title is its only h1),
+    4. the boxes (<table> with "My opinion", "Context" ...) become <aside class="box">,
+    5. pictures follow the theme button (figure.html),
+    6. a wide table scrolls inside itself, and the glossary turns into a list on a phone.
+  Params: html, path (the .md file's path).
+{%- endcomment -%}
+{%- capture _nl %}
+{% endcapture -%}
+{%- assign body = include.html -%}
+
+{%- assign _lead = body | split: "<h1" | first -%}
+{%- assign _leadt = _lead | strip_html | strip -%}
+{%- if body contains "<h1" and _lead contains "<a " and _leadt.size < 60 -%}{%- assign body = body | remove_first: _lead -%}{%- endif -%}
+
+{%- assign _segs = include.path | split: "/" -%}
+{%- assign _n = _segs.size | minus: 1 -%}
+{%- assign _base = "/" -%}{%- assign _up1 = "/" -%}{%- assign _up2 = "/" -%}
+{%- for _s in _segs limit: _n -%}
+  {%- assign _base = _base | append: _s | append: "/" -%}
+  {%- if forloop.rindex > 1 -%}{%- assign _up1 = _up1 | append: _s | append: "/" -%}{%- endif -%}
+  {%- if forloop.rindex > 2 -%}{%- assign _up2 = _up2 | append: _s | append: "/" -%}{%- endif -%}
+{%- endfor -%}
+{%- assign _b = '="' | append: _base | append: "img/" -%}
+{%- assign _u1 = '="' | append: _up1 -%}
+{%- assign _u2 = '="' | append: _up2 -%}
+{%- assign body = body | replace: '="./', '="' | replace: '="../../', _u2 | replace: '="../', _u1 | replace: '="img/', _b -%}
+{%- assign body = body | replace: "<p><img src=", '<p><img loading="lazy" decoding="async" src=' -%}
+
+{%- assign body = body | replace: "<h3", "<h4" | replace: "</h3>", "</h4>" | replace: "<h2", "<h3" | replace: "</h2>", "</h3>" | replace: "<h1", "<h2" | replace: "</h1>", "</h2>" -%}
+
+{%- assign _open = "<table>" | append: _nl | append: '<tr><th align="left">' -%}
+{%- if body contains _open -%}
+  {%- assign _parts = body | split: _open -%}
+  {%- capture body -%}
+    {%- for _p in _parts -%}
+      {%- if forloop.first -%}{{ _p }}{%- continue -%}{%- endif -%}
+      {%- assign _cells = _p | split: "</td></tr>" -%}
+      {%- assign _label = _cells[0] | split: "</th>" | first -%}
+      {%- assign _skip = _label | append: "</th></tr>" -%}
+      {%- assign _type = "context" -%}
+      {%- for _l in site.languages -%}{%- if _label == site.data.i18n[_l].box_opinion -%}{%- assign _type = "opinion" -%}{%- endif -%}{%- endfor -%}
+<aside class="box box-{{ _type }}" aria-label="{{ _label }}">
+<p class="box-label">{% if _type == "opinion" %}<img src="/assets/img/adjie-160.webp" alt="" width="28" height="28" loading="lazy" decoding="async">{% endif %}{{ _label }}</p>
+{{ _cells[0] | remove_first: _skip | remove_first: "<tr><td>" }}
+</aside>
+      {%- for _c in _cells offset: 1 -%}
+        {%- if forloop.first -%}{{ _c | remove_first: "</table>" }}{%- else -%}</td></tr>{{ _c }}{%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
+
+{%- if body contains "<picture>" -%}
+  {%- assign _parts = body | split: "<picture>" -%}
+  {%- capture body -%}
+    {%- for _p in _parts -%}
+      {%- if forloop.first -%}{{ _p }}{%- continue -%}{%- endif -%}
+      {%- assign _in = _p | split: "</picture>" | first -%}
+      {%- include figure.html inner=_in -%}
+      {{ _p | remove_first: _in | remove_first: "</picture>" }}
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
+
+{%- comment -%} A wide table scrolls inside itself; the glossary's and the boxes' own tables included. {%- endcomment -%}
+{%- assign body = body | replace: "<table>", '<div class="table-wrap" tabindex="0"><table>' | replace: "</table>", "</table></div>" -%}
+
+{%- comment -%} The glossary's table gets a class of its own: a list on a phone. {%- endcomment -%}
+{%- assign _secs = body | split: "<h2" -%}
+{%- for _s in _secs offset: 1 -%}
+  {%- assign _h = _s | split: "</h2>" | first | downcase -%}
+  {%- for _l in site.languages -%}
+    {%- if _h contains site.data.i18n[_l].part_glossary and _s contains 'class="table-wrap"' -%}
+      {%- assign _new = _s | replace_first: 'class="table-wrap"', 'class="table-wrap glossary"' -%}
+      {%- assign body = body | replace_first: _s, _new -%}{%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}

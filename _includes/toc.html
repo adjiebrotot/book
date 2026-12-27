@@ -1,0 +1,25 @@
+{%- comment -%} The page's contents, from the headings of `body`: sections, and chapters under them. {%- endcomment -%}
+{%- assign _secs = body | split: "<h2" -%}
+{%- if _secs.size > 2 -%}
+<details class="toc" id="toc" open>
+  <summary>{{ t.contents }}</summary>
+  <ol>
+  {%- for _s in _secs offset: 1 -%}
+    {%- assign _id = _s | split: 'id="' -%}{%- assign _id = _id[1] | split: '"' | first -%}
+    <li><a href="#{{ _id }}">{{ _s | split: "</h2>" | first | prepend: "<h2" | strip_html }}</a>
+    {%- assign _subs = _s | split: "<h3" -%}
+    {%- if _subs.size > 1 -%}
+      <ol>
+      {%- for _c in _subs offset: 1 -%}
+        {%- assign _id = _c | split: 'id="' -%}{%- assign _id = _id[1] | split: '"' | first -%}
+        <li><a href="#{{ _id }}">{{ _c | split: "</h3>" | first | prepend: "<h3" | strip_html }}</a></li>
+      {%- endfor -%}
+      </ol>
+    {%- endif -%}
+    </li>
+  {%- endfor -%}
+  </ol>
+</details>
+{%- comment -%} Closed on a phone, before the first paint, so the page opens on its text. {%- endcomment -%}
+<script>if (matchMedia('(max-width: 640px)').matches) document.getElementById('toc').removeAttribute('open');</script>
+{%- endif -%}

@@ -1,0 +1,3 @@
+{%- comment -%} rows: the lines of index.html, one per page (split one at "¦" for its fields); index_text: all of them. {%- endcomment -%}
+{%- capture index_text -%}{%- include_cached index.html -%}{%- endcapture -%}
+{%- assign rows = index_text | split: "‖" -%}

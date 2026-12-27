@@ -1,0 +1,18 @@
+{%- comment -%}
+  One AdSense unit, labelled so it never passes for the site's own content. The loader is
+  in head.html, the slots in _config.yml, the in-feed tiles in site.js. Placed by the
+  layouts, never by hand. Only the display unit may widen to the whole screen on a phone;
+  the others stay inside the text column. Param: unit, "in-article", "display" or "multiplex".
+{%- endcomment -%}
+<aside class="ad-slot ad-{{ include.unit }}" aria-label="{{ t.ad_label }}">
+<p class="ad-label">{{ t.ad_label }}</p>
+{%- case include.unit -%}
+{%- when "in-article" %}
+<ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-full-width-responsive="false" data-ad-client="{{ site.adsense.client }}" data-ad-slot="{{ site.adsense.in_article_slot }}"></ins>
+{%- when "display" %}
+<ins class="adsbygoogle" style="display:block" data-ad-format="auto" data-full-width-responsive="true" data-ad-client="{{ site.adsense.client }}" data-ad-slot="{{ site.adsense.display_slot }}"></ins>
+{%- when "multiplex" %}
+<ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-full-width-responsive="false" data-ad-client="{{ site.adsense.client }}" data-ad-slot="{{ site.adsense.multiplex_slot }}"></ins>
+{%- endcase %}
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>

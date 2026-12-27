@@ -1,0 +1,75 @@
+---
+layout: default
+---
+{%- include context.html -%}
+{%- include cards-ready.html -%}
+{%- assign _own = true -%}{%- if page.source and page.source != site.author.handle -%}{%- assign _own = false -%}{%- endif -%}
+{%- comment -%} links: the books its `source:` names. {%- endcomment -%}
+{%- include links.html kind="book" source=page.source -%}
+{%- include html.html doc=page -%}
+{%- include body.html html=doc_html path=page.path -%}
+{%- assign _count = body | strip_html | number_of_words -%}
+<main id="main" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="{{ root }}">{{ t.home }}</a></li>
+      <li><a href="{{ root }}frameworks/">{{ t.frameworks }}</a></li>
+      <li aria-current="page">{{ page.title }}</li>
+    </ol>
+  </nav>
+  <article class="post">
+    <header class="post-header">
+      <p class="kicker"><span class="tag">{{ t.framework }}</span></p>
+      <h1>{{ page.title }}</h1>
+      <p class="lede">
+        {%- if _own -%}
+          {{ t.framework_own }}
+        {%- else -%}
+          {%- assign _src = page.source -%}
+          {%- for _k in links -%}
+            {%- assign _f = _k | split: "¦" -%}
+            {%- capture _link -%}<a href="{{ _f[4] }}"><cite>{{ _f[7] }}</cite></a>{%- endcapture -%}
+            {%- assign _src = _src | replace: _f[7], _link -%}
+          {%- endfor -%}
+          {{ t.framework_from }}: {{ _src }}{% if page.author %}, {{ t.by_author | replace: "[author]", page.author }}{% endif %}
+        {%- endif -%}
+      </p>
+      {% include byline.html words=_count label=t.written_by %}
+      <div class="post-actions">
+        {%- if twin_url %}
+        <p class="also-in"><a href="{{ twin_url }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}">{{ site.data.i18n[other_lang].read_in }} <span aria-hidden="true">→</span></a></p>
+        {%- endif %}
+        {% include share.html n=1 %}
+      </div>
+    </header>
+    <div class="prose">
+{% include with-ads.html %}
+    </div>
+    {%- if links.size > 0 %}
+    <section class="source-book" aria-labelledby="source-heading">
+      <h2 id="source-heading">{{ t.framework_books }}</h2>
+      {%- for _k in links -%}
+      {%- assign _p = _k | split: "¦" | first %}
+      {% include card.html path=_p %}
+      {%- endfor %}
+    </section>
+    {%- endif %}
+    {% include post-end.html %}
+  </article>
+  <div class="share-float">{% include share.html n=3 %}</div>
+  {%- if show_ads %}
+  {% include ad.html unit="display" %}
+  {%- endif %}
+  {%- comment -%} Up to three other frameworks in this language, those from the same book first. {%- endcomment -%}
+  {%- include more.html field=8 value=page.source -%}
+  {%- if more_paths.size > 0 %}
+  <section class="related" aria-labelledby="more-heading">
+    <h2 id="more-heading">{{ t.framework_more }}</h2>
+    <div class="card-grid">
+      {%- for _p in more_paths %}
+      {% include card.html path=_p %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</main>

@@ -1,0 +1,9 @@
+{%- comment -%}
+  A drawn cover: the title and author on a coloured book, never the publisher's artwork.
+  The colour follows the title, so a book keeps it; `cover: "#0052CC"` in the front matter
+  picks another. Param: doc.
+{%- endcomment -%}
+{%- assign _pal = "#0052CC,#1F7F63,#B45309,#A84D63,#7E3F99,#C6382F" | split: "," -%}
+{%- assign _ci = include.doc.title.size | modulo: 6 -%}
+{%- assign _len = include.doc.title.size -%}
+<span class="cover{% if _len > 30 %} is-long{% elsif _len > 18 %} is-mid{% endif %}" style="--cover:{{ include.doc.cover | default: _pal[_ci] }}" aria-hidden="true"><span class="cover-title">{{ include.doc.title }}</span><span class="cover-author">{{ include.doc.author }}</span></span>

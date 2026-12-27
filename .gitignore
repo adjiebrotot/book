@@ -1,0 +1,24 @@
+# Jekyll
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+Gemfile.lock
+node_modules/
+__pycache__/
+_build/.card.html
+.DS_Store
+
+# This repo is public. A book itself, and the working files of the book-summary repo, never go in it.
+_work/
+review-kit*.md
+books/*/figures/
+frameworks/figures/
+*.epub
+*.pdf
+*.mobi
+*.azw
+*.azw3
+*.docx

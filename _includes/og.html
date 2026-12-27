@@ -1,0 +1,14 @@
+{%- comment -%}
+  seo_image: a page's social card. `image:` in the front matter, else the card
+  _build/prepare.mjs drew for it (assets/img/og/<slug>.jpg, <slug>-id.jpg, fw-<slug>.jpg),
+  else the site's own. Param: doc.
+{%- endcomment -%}
+{%- include group.html doc=include.doc -%}
+{%- assign _slug = group | split: "/" | last | remove: ".md" -%}
+{%- if include.doc.kind == "framework" -%}{%- assign _slug = "fw-" | append: _slug -%}{%- endif -%}
+{%- unless include.doc.language == site.default_lang -%}{%- assign _slug = _slug | append: "-" | append: include.doc.language -%}{%- endunless -%}
+{%- assign _card = "/assets/img/og/" | append: _slug | append: ".jpg" -%}
+{%- assign _has = site.static_files | where: "path", _card | first -%}
+{%- assign seo_image = include.doc.image -%}
+{%- unless seo_image -%}{%- if include.doc.kind and _has -%}{%- assign seo_image = _card -%}{%- else -%}{%- assign seo_image = site.default_image -%}{%- endif -%}{%- endunless -%}
+{%- assign seo_image = seo_image | absolute_url -%}

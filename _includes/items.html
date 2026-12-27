@@ -1,0 +1,3 @@
+{%- comment -%} items: the lines of one list, in order (sorted.html). Params: kind ("book" or "framework"), lang. {%- endcomment -%}
+{%- capture _it -%}{%- include_cached sorted.html kind=include.kind lang=include.lang -%}{%- endcapture -%}
+{%- assign items = _it | remove_first: "‖" | split: "‖" -%}

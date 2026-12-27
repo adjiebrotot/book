@@ -1,0 +1,24 @@
+---
+layout: null
+---
+# {{ site.title }}: full text of every page
+
+> {{ site.data.i18n.en.description }}
+
+Author: {{ site.author.name }}. Index of pages and how to read them: {{ '/llms.txt' | absolute_url }}
+{% for _lp in site.pages %}{% assign d = _lp %}{% if d.kind and d.noindex != true %}{% include dates.html doc=d %}{% include html.html doc=d %}
+---
+
+## {{ d.title }}{% if d.kind == "book" %} by {{ d.author }}: summary and review{% else %} (framework){% endif %}
+
+URL: {{ d.url | absolute_url }}
+Language: {% if d.language == "id" %}Indonesian{% else %}English{% endif %}
+{%- if d.source %}
+Source: {% if d.source == site.author.handle %}{{ site.author.name }}'s own idea{% else %}{{ d.source }}{% endif %}
+{%- endif %}
+{%- if published %}
+Published: {{ published | date: "%Y-%m-%d" }}, updated {{ updated | date: "%Y-%m-%d" }}
+{%- endif %}
+
+{% include plain-text.html html=doc_html %}
+{%- endif %}{% endfor %}

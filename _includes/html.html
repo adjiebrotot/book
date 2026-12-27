@@ -1,0 +1,8 @@
+{%- comment -%}
+  doc_html: a page's own HTML, whether Jekyll has rendered it already or not (seen from
+  another page it can still be Markdown). Param: doc.
+{%- endcomment -%}
+{%- assign doc_html = include.doc.content -%}
+{%- unless doc_html contains "</h1>" or doc_html contains "</p>" -%}{%- assign doc_html = doc_html | markdownify -%}{%- endunless -%}
+{%- assign _cr = "%0D" | url_decode -%}
+{%- assign doc_html = doc_html | remove: _cr -%}

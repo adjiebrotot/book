@@ -1,0 +1,79 @@
+---
+layout: default
+---
+{%- include context.html -%}
+{%- include cards-ready.html -%}
+{%- include links.html kind="framework" title=page.title -%}
+{%- include html.html doc=page -%}
+{%- include body.html html=doc_html path=page.path -%}
+{%- assign _count = body | strip_html | number_of_words -%}
+<main id="main" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="{{ root }}">{{ t.home }}</a></li>
+      <li><a href="{{ root }}books/">{{ t.books }}</a></li>
+      <li aria-current="page">{{ page.title }}</li>
+    </ol>
+  </nav>
+  <article class="post">
+    <header class="post-header has-cover">
+      {% include cover.html doc=page %}
+      <div class="post-head">
+        <p class="kicker">{% if page.genre %}<span class="tag">{{ page.genre }}</span>{% endif %}</p>
+        <h1>{{ page.title }} <span class="h1-sub">{{ t.book_h1 }}</span></h1>
+        {%- if page.year -%}{%- assign _s = t.book_lede -%}{%- else -%}{%- assign _s = t.book_lede_no_year -%}{%- endif -%}
+        {%- capture _tt -%}<cite>{{ page.title }}</cite>{%- endcapture %}
+        <p class="lede">{{ _s | replace: "[title]", _tt | replace: "[author]", page.author | replace: "[year]", page.year }}</p>
+        {% include byline.html words=_count label=t.reviewed_by %}
+      </div>
+      <div class="post-actions">
+        {%- if twin_url %}
+        <p class="also-in"><a href="{{ twin_url }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}">{{ site.data.i18n[other_lang].read_in }} <span aria-hidden="true">→</span></a></p>
+        {%- endif %}
+        {% include share.html n=1 %}
+      </div>
+    </header>
+    {%- if links.size > 0 %}
+    <ul class="fw-links">
+      {%- for _k in links -%}
+      {%- assign _f = _k | split: "¦" %}
+      <li><a href="{{ _f[4] }}"{% if _f[2] != lang %} hreflang="{{ _f[2] }}"{% endif %}><span class="tag">{{ t.framework }}</span> <b>{{ _f[7] }}</b> <span aria-hidden="true">→</span></a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {% include toc.html %}
+    <div class="prose">
+{% include with-ads.html %}
+    </div>
+    {%- capture _tt -%}<cite>{{ page.title }}</cite>{%- endcapture %}
+    <p class="fine-print">{{ t.book_note | replace: "[title]", _tt }}</p>
+    {% include post-end.html %}
+  </article>
+  <div class="share-float">{% include share.html n=3 %}</div>
+  {%- if show_ads %}
+  {% include ad.html unit="multiplex" %}
+  {%- endif %}
+  {%- if links.size > 0 %}
+  <section class="related" aria-labelledby="fw-heading">
+    <h2 id="fw-heading">{{ t.book_frameworks }}</h2>
+    <div class="card-grid">
+      {%- for _k in links -%}
+      {%- assign _p = _k | split: "¦" | first %}
+      {% include card.html path=_p %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+  {%- comment -%} Up to three other books in this language, the same genre first. {%- endcomment -%}
+  {%- include more.html field=9 value=page.genre -%}
+  {%- if more_paths.size > 0 %}
+  <section class="related" aria-labelledby="more-heading">
+    <h2 id="more-heading">{{ t.book_more }}</h2>
+    <div class="card-grid">
+      {%- for _p in more_paths %}
+      {% include card.html path=_p %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</main>

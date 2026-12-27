@@ -1,0 +1,15 @@
+{%- comment -%}
+  more_paths: up to three other pages of this kind in this language, those alike first
+  (a book's genre, a framework's source). Params: field (its place in index.html), value.
+{%- endcomment -%}
+{%- assign _here = "¦" | append: page.kind | append: "¦" | append: lang | append: "¦" -%}
+{%- assign more_paths = "" | split: "" -%}
+{%- for _pass in (1..2) -%}
+  {%- for _r in rows -%}
+    {%- unless _r contains _here -%}{%- continue -%}{%- endunless -%}
+    {%- assign _f = _r | split: "¦" -%}
+    {%- if _f[0] == page.path or _f[11] == "true" or more_paths.size >= 3 -%}{%- continue -%}{%- endif -%}
+    {%- assign _alike = false -%}{%- if _f[include.field] == include.value -%}{%- assign _alike = true -%}{%- endif -%}
+    {%- if _pass == 1 and _alike or _pass == 2 and _alike == false -%}{%- assign more_paths = more_paths | push: _f[0] -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}

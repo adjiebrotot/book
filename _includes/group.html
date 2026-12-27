@@ -1,0 +1,10 @@
+{%- comment -%}
+  group: what a page shares with its translations. A book's folder, a framework's file
+  name, or the `translation:` key of the site's own pages. Param: doc.
+{%- endcomment -%}
+{%- assign group = "" -%}
+{%- assign _segs = include.doc.path | split: "/" -%}
+{%- if include.doc.kind == "book" -%}{%- assign group = "book/" | append: _segs[1] -%}
+{%- elsif include.doc.kind == "framework" -%}{%- assign group = "framework/" | append: _segs.last -%}
+{%- elsif include.doc.translation -%}{%- assign group = "page/" | append: include.doc.translation -%}
+{%- endif -%}

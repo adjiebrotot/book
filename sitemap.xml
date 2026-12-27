@@ -1,0 +1,32 @@
+---
+layout: null
+---
+{%- include rows.html -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- comment -%} A home or list page changes when something it lists does: its lastmod is that page's. {%- endcomment -%}
+{%- for _sp in site.pages -%}
+  {%- assign d = _sp -%}
+  {%- if d.kind or d.translation -%}
+    {%- include alts.html doc=d -%}
+    {%- include thin.html noindex=d.noindex layout=d.layout lists=d.lists language=d.language -%}
+    {%- unless thin %}
+  <url>
+    <loc>{{ d.url | absolute_url }}</loc>
+      {%- assign _lm = "" -%}
+      {%- for _r in rows -%}
+        {%- assign _f = _r | split: "¦" -%}
+        {%- if d.kind and _f[0] == d.path -%}{%- assign _lm = _f[6] -%}{%- break -%}
+        {%- elsif d.translation and _f[2] == d.language and _f[1] != "page" -%}
+          {%- if d.lists == nil or d.lists == _f[1] -%}{%- if _f[6] > _lm -%}{%- assign _lm = _f[6] -%}{%- endif -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if _lm != "" %}
+    <lastmod>{{ _lm }}</lastmod>
+      {%- endif -%}
+      {%- include alternates.html url=d.url format="xhtml" %}
+  </url>
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor %}
+</urlset>

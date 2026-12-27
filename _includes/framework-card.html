@@ -1,0 +1,30 @@
+{%- comment -%} One framework in a list, its picture on top. As book-card.html. Param: doc. {%- endcomment -%}
+{%- include summary.html doc=include.doc -%}
+{%- include html.html doc=include.doc -%}
+{%- include body.html html=doc_html path=include.doc.path -%}
+{%- assign _fig = "" -%}
+{%- if body contains '<figure class="fig">' -%}
+  {%- assign _fig = body | split: '<figure class="fig">' -%}{%- assign _fig = _fig[1] | split: "</figure>" | first -%}
+{%- elsif body contains "<p><img " -%}
+  {%- assign _fig = body | split: "<p><img " -%}{%- assign _fig = _fig[1] | split: ">" | first | prepend: "<img " | append: ">" -%}
+{%- endif -%}
+{%- comment -%} The card is wide at any width, so it takes the desktop drawing; the title says what it is, so no alt. {%- endcomment -%}
+{%- if _fig contains "<source" -%}
+  {%- assign _bits = _fig | split: "<source" -%}
+  {%- capture _fig -%}{%- for _b in _bits -%}{%- if forloop.first -%}{{ _b }}{%- else -%}{%- assign _drop = _b | split: ">" | first | append: ">" -%}{{ _b | remove_first: _drop }}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- endif -%}
+{%- assign _bits = _fig | split: 'alt="' -%}
+{%- capture _fig -%}{%- for _b in _bits -%}{%- if forloop.first -%}{{ _b }}{%- else -%}{%- assign _drop = _b | split: '"' | first -%}alt="{{ _b | remove_first: _drop }}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+<article class="card framework-card"{% if include.doc.language != lang %} lang="{{ include.doc.language }}"{% endif %} data-find="{{ include.doc.title | append: ' ' | append: include.doc.source | append: ' ' | append: include.doc.author | downcase | escape }}">
+  {%- if _fig != "" %}
+  <div class="card-pic">{{ _fig }}</div>
+  {%- endif %}
+  <div class="card-text">
+    <h0 class="card-title"><a href="{{ include.doc.url }}"{% if include.doc.language != lang %} hreflang="{{ include.doc.language }}"{% endif %}>{{ include.doc.title }}</a></h0>
+    <p class="card-by">{% if include.doc.source and include.doc.source != site.author.handle %}{{ t.framework_from }}: {{ include.doc.source }}{% else %}{{ t.framework_own }}{% endif %}</p>
+    <p class="card-desc">{{ long }}</p>
+    {%- if include.doc.language != lang %}
+    <p class="card-meta"><span class="lang-chip">{{ site.data.i18n[include.doc.language].name }}</span></p>
+    {%- endif %}
+  </div>
+</article>

@@ -1,0 +1,31 @@
+{%- comment -%}
+  What a page is about, as plain text (still HTML-escaped): `long` for a card, `short` its
+  first sentence or two for the meta description. From `description:` in the front matter,
+  else the Problem line of a book's card, else the first paragraph. Param: doc.
+{%- endcomment -%}
+{%- assign long = include.doc.description | default: "" | escape_once -%}
+{%- if long == "" -%}
+  {%- include html.html doc=include.doc -%}
+  {%- assign _st = site.data.i18n[include.doc.language] | default: site.data.i18n[site.default_lang] -%}
+  {%- capture _mark -%}<strong>{{ _st.part_problem }}:</strong>{%- endcapture -%}
+  {%- if doc_html contains _mark -%}
+    {%- assign _bits = doc_html | split: _mark -%}
+    {%- assign long = _bits[1] | split: "</li>" | first | strip_html -%}
+  {%- else -%}
+    {%- assign _ps = doc_html | split: "<p>" -%}
+    {%- for _p in _ps offset: 1 -%}
+      {%- assign _x = _p | split: "</p>" | first | strip_html | strip -%}
+      {%- if _x.size > 60 -%}{%- assign long = _x -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if long == "" -%}{%- include fill.html s=_st.plain_desc doc=include.doc -%}{%- assign long = filled | escape_once -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign long = long | normalize_whitespace | strip -%}
+{%- comment -%} Whole sentences up to about 90 characters: a book's title and author come before them. {%- endcomment -%}
+{%- assign _sents = long | replace: "? ", "?~~" | replace: ". ", ".~~" | replace: "! ", "!~~" | split: "~~" -%}
+{%- assign short = "" -%}
+{%- for _s in _sents -%}
+  {%- assign _try = short | append: " " | append: _s | strip -%}
+  {%- if short.size >= 40 and _try.size > 100 -%}{%- break -%}{%- endif -%}
+  {%- assign short = _try -%}
+{%- endfor -%}

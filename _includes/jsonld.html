@@ -1,0 +1,84 @@
+{%- comment -%}
+  Structured data: who wrote it, what it is, which book it is about, where it sits. The
+  person carries the same @id on www, the blog and the tools, so search and answer engines
+  join them into one author. A summary is an Article about a Book, not a Review: a Review
+  needs a rating, and none is given.
+{%- endcomment -%}
+{%- assign _me = site.author.id | jsonify -%}
+{%- assign _url = page.url | absolute_url -%}
+{%- assign _site = site.url | append: "/#website" | jsonify -%}
+{%- capture _dates -%}{%- if published -%}"datePublished":{{ published | date_to_xmlschema | jsonify }},"dateModified":{{ updated | date_to_xmlschema | jsonify }},{%- endif -%}{%- endcapture -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":{{ _me }},"name":{{ site.author.name | jsonify }},"alternateName":{{ site.author.alternate_name | jsonify }},"url":{{ site.author.url | jsonify }},"mainEntityOfPage":{{ site.links.about | jsonify }},"image":{{ site.author.image | jsonify }},"jobTitle":{{ site.author.job_title | jsonify }},"worksFor":{"@type":"Organization","name":{{ site.author.works_for.name | jsonify }},"url":{{ site.author.works_for.url | jsonify }}},"alumniOf":{"@type":"CollegeOrUniversity","name":{{ site.author.alumni_of.name | jsonify }},"alternateName":{{ site.author.alumni_of.alternate_name | jsonify }},"url":{{ site.author.alumni_of.url | jsonify }}},"nationality":{"@type":"Country","name":{{ site.author.nationality | jsonify }}},"description":{{ t.about_author | jsonify }},"sameAs":{{ site.author.same_as | jsonify }}},
+{"@type":"WebSite","@id":{{ _site }},"name":{{ site.title | jsonify }},"alternateName":["Brobooks","book.adjiebrotots.com"],"url":{{ site.url | append: "/" | jsonify }},"description":{{ t.description | jsonify }},"inLanguage":{{ site.languages | jsonify }},"author":{"@id":{{ _me }}},"publisher":{"@id":{{ _me }}}}
+{%- if page.kind -%}
+  {%- include html.html doc=page -%}
+  {%- if page.kind == "book" -%}{%- assign _lname = t.books -%}{%- assign _ldir = root | append: "books/" -%}{%- else -%}{%- assign _lname = t.frameworks -%}{%- assign _ldir = root | append: "frameworks/" -%}{%- endif %}
+,{"@type":"Article","@id":{{ _url | append: "#article" | jsonify }},"mainEntityOfPage":{{ _url | jsonify }},"url":{{ _url | jsonify }},"headline":{{ seo_title | jsonify }},"description":{{ seo_desc | jsonify }},"inLanguage":{{ lang | jsonify }},{{ _dates }}"author":{"@id":{{ _me }}},"publisher":{"@id":{{ _me }}},"image":{{ seo_image | jsonify }},"articleSection":{{ _lname | jsonify }},"wordCount":{{ doc_html | strip_html | number_of_words }},"isPartOf":{"@id":{{ _site }}},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":{{ site.markdown_source | append: page.path | jsonify }}}
+  {%- for _a in alts -%}
+    {%- assign _f = _a | split: "¦" -%}
+    {%- if _f[1] != page.url -%}
+,{% if page.url == xdef_url %}"workTranslation"{% else %}"translationOfWork"{% endif %}:{"@id":{{ _f[1] | absolute_url | append: "#article" | jsonify }}}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if page.kind == "book" -%}
+,"about":{"@id":{{ _url | append: "#book" | jsonify }}},"keywords":{{ page.title | append: ", " | append: page.author | append: ", " | append: page.genre | append: ", " | append: t.books | jsonify }}
+    {%- assign _chs = doc_html | split: "<h2" -%}
+    {%- if _chs.size > 1 -%}
+,"hasPart":[
+      {%- for _c in _chs offset: 1 -%}
+        {%- assign _id = _c | split: 'id="' -%}{%- assign _id = _id[1] | split: '"' | first -%}
+        {%- assign _h = _c | split: "</h2>" | first | prepend: "<h2" -%}{%- include plain.html text=_h -%}
+{"@type":"WebPageElement","name":{{ plain | jsonify }},"url":{{ _url | append: "#" | append: _id | jsonify }}}{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+]
+    {%- endif -%}
+}
+,{"@type":"Book","@id":{{ _url | append: "#book" | jsonify }},"name":{{ page.title | jsonify }},"author":{"@type":"Person","name":{{ page.author | jsonify }}}{% if page.year %},"datePublished":{{ page.year | append: "" | jsonify }}{% endif %}{% if page.genre %},"genre":{{ page.genre | jsonify }}{% endif %},"subjectOf":{"@id":{{ _url | append: "#article" | jsonify }}}}
+    {%- comment -%} The glossary: the first table under the heading that says so. {%- endcomment -%}
+    {%- assign _gl = "" -%}
+    {%- assign _h1s = doc_html | split: "<h1" -%}
+    {%- for _s in _h1s offset: 1 -%}
+      {%- assign _h = _s | split: "</h1>" | first | downcase -%}
+      {%- if _h contains t.part_glossary -%}{%- assign _gl = _s -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign _rows = _gl | split: "<tbody>" -%}{%- assign _rows = _rows[1] | split: "</tbody>" | first | split: "<tr>" -%}
+    {%- if _rows.size > 1 -%}
+      {%- assign _gid = _gl | split: 'id="' -%}{%- assign _gid = _gid[1] | split: '"' | first -%}
+,{"@type":"DefinedTermSet","@id":{{ _url | append: "#" | append: _gid | jsonify }},"name":{% capture _nm %}{{ page.title }}: {{ _gl | split: "</h1>" | first | prepend: "<h1" | strip_html }}{% endcapture %}{% include plain.html text=_nm %}{{ plain | jsonify }},"inLanguage":{{ lang | jsonify }},"hasDefinedTerm":[
+      {%- for _r in _rows offset: 1 -%}
+        {%- assign _tds = _r | split: "<td>" -%}
+        {%- assign _a = _tds[1] | split: "</td>" | first -%}{%- assign _b = _tds[2] | split: "</td>" | first -%}
+{"@type":"DefinedTerm","name":{% include plain.html text=_a %}{{ plain | jsonify }},"description":{% include plain.html text=_b %}{{ plain | jsonify }}}{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+]}
+    {%- endif -%}
+  {%- else -%}
+    {%- if page.source and page.source != site.author.handle -%}
+,"isBasedOn":[
+      {%- include links.html kind="book" source=page.source -%}
+      {%- for _k in links -%}
+        {%- assign _f = _k | split: "¦" -%}
+{"@type":"Book","@id":{{ _f[4] | absolute_url | append: "#book" | jsonify }},"name":{{ _f[7] | jsonify }},"author":{"@type":"Person","name":{{ _f[10] | jsonify }}}}{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+      {%- if links.size == 0 -%}{"@type":"Book","name":{{ page.source | jsonify }}{% if page.author %},"author":{"@type":"Person","name":{{ page.author | jsonify }}}{% endif %}}{%- endif -%}
+]
+    {%- endif -%}
+}
+  {%- endif %}
+,{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ t.home | jsonify }},"item":{{ root | absolute_url | jsonify }}},{"@type":"ListItem","position":2,"name":{{ _lname | jsonify }},"item":{{ _ldir | absolute_url | jsonify }}},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":{{ _url | jsonify }}}]}
+{%- elsif page.layout == "list" -%}
+  {%- include items.html kind=page.lists lang=lang %}
+,{"@type":"CollectionPage","@id":{{ _url | jsonify }},"url":{{ _url | jsonify }},"name":{{ seo_title | jsonify }},"description":{{ seo_desc | jsonify }},"inLanguage":{{ lang | jsonify }},"isPartOf":{"@id":{{ _site }}},"mainEntity":{"@type":"ItemList","numberOfItems":{{ items.size }},"itemListElement":[
+  {%- for _i in items -%}{%- assign _f = _i | split: "¦" -%}{"@type":"ListItem","position":{{ forloop.index }},"name":{{ _f[7] | jsonify }},"url":{{ _f[4] | absolute_url | jsonify }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+]}}
+,{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ t.home | jsonify }},"item":{{ root | absolute_url | jsonify }}},{"@type":"ListItem","position":2,"name":{% if page.lists == "book" %}{{ t.books | jsonify }}{% else %}{{ t.frameworks | jsonify }}{% endif %},"item":{{ _url | jsonify }}}]}
+{%- elsif page.layout == "home" %}
+,{"@type":["WebPage","FAQPage"],"@id":{{ _url | jsonify }},"url":{{ _url | jsonify }},"name":{{ seo_title | jsonify }},"description":{{ seo_desc | jsonify }},"inLanguage":{{ lang | jsonify }},"isPartOf":{"@id":{{ _site }}},"mainEntity":[
+  {%- for _q in t.how -%}{"@type":"Question","name":{{ _q.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ _q.a | jsonify }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+]}
+{%- endif %}
+]}
+</script>

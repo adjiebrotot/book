@@ -1,0 +1,32 @@
+{%- comment -%}
+  One <picture> of a page. On GitHub it follows the system's theme; here the reader can
+  pick, so it becomes a light and a dark copy, and the theme class shows one (a hidden
+  lazy picture is never fetched). Sizes come from _data/figures.json when it has them, so
+  the text does not jump as pictures load. A <picture> without a dark version is left as
+  it is. Param: inner, what stands between <picture> and </picture>.
+{%- endcomment -%}
+{%- assign _img = include.inner | split: "<img" | last -%}
+{%- assign _wl = _img | split: 'src="' -%}{%- assign _wl = _wl[1] | split: '"' | first -%}
+{%- assign _alt = _img | split: 'alt="' -%}{%- assign _alt = _alt[1] | split: '"' | first -%}
+{%- assign _wd = nil -%}{%- assign _fl = nil -%}{%- assign _fd = nil -%}
+{%- assign _srcs = include.inner | split: "<source" -%}
+{%- for _s in _srcs offset: 1 -%}
+  {%- assign _m = _s | split: 'media="' -%}{%- assign _m = _m[1] | split: '"' | first -%}
+  {%- assign _f = _s | split: 'srcset="' -%}{%- assign _f = _f[1] | split: '"' | first -%}
+  {%- if _m contains "dark" and _m contains "max-width" -%}{%- assign _fd = _f -%}
+  {%- elsif _m contains "dark" -%}{%- assign _wd = _f -%}
+  {%- elsif _m contains "max-width" -%}{%- assign _fl = _f -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if _wl and _wd -%}
+  {%- assign _k = _wl | remove_first: "/" -%}{%- assign _ws = site.data.figures[_k] -%}
+  {%- assign _k = _fl | remove_first: "/" -%}{%- assign _ns = site.data.figures[_k] -%}
+  {%- capture _wa -%}{%- if _ws %} width="{{ _ws[0] }}" height="{{ _ws[1] }}"{%- else %} width="756"{%- endif -%}{%- endcapture -%}
+  {%- capture _na -%}{%- if _ns %} width="{{ _ns[0] }}" height="{{ _ns[1] }}"{%- endif -%}{%- endcapture -%}
+<figure class="fig">
+<picture class="for-light">{% if _fl %}<source media="(max-width: 600px)" srcset="{{ _fl }}"{{ _na }}>{% endif %}<img src="{{ _wl }}" alt="{{ _alt }}"{{ _wa }} loading="lazy" decoding="async"></picture>
+<picture class="for-dark">{% if _fd %}<source media="(max-width: 600px)" srcset="{{ _fd }}"{{ _na }}>{% endif %}<img src="{{ _wd }}" alt="{{ _alt }}"{{ _wa }} loading="lazy" decoding="async"></picture>
+</figure>
+{%- else -%}
+<figure class="fig"><picture>{{ include.inner }}</picture></figure>
+{%- endif -%}

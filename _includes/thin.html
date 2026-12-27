@@ -1,0 +1,14 @@
+{%- comment -%}
+  thin: true when a page should stay out of the index and show no ads. The home and list
+  pages are thin until something in their own language is on them; a book or framework
+  never is, unless it says `noindex: true`. Params: noindex, layout, lists, language.
+{%- endcomment -%}
+{%- assign thin = false -%}
+{%- if include.noindex == true or include.noindex == "true" -%}{%- assign thin = true -%}
+{%- elsif include.layout == "home" or include.layout == "list" -%}
+  {%- assign thin = true -%}
+  {%- assign _tb = "¦book¦" | append: include.language | append: "¦" -%}
+  {%- assign _tf = "¦framework¦" | append: include.language | append: "¦" -%}
+  {%- if include.lists != "framework" and index_text contains _tb -%}{%- assign thin = false -%}{%- endif -%}
+  {%- if include.lists != "book" and index_text contains _tf -%}{%- assign thin = false -%}{%- endif -%}
+{%- endif -%}

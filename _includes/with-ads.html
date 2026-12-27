@@ -1,0 +1,38 @@
+{%- comment -%}
+  Prints `body` with in-article ads at its section breaks (just before an h2 or h3),
+  spaced by words read, so a paragraph is never cut and a short page shows none. Never
+  right under a heading: the text before a break must hold at least `min_lead` words.
+  Settings: `adsense` in _config.yml. The same rule as the blog's posts.
+{%- endcomment -%}
+{%- assign _ad = site.adsense -%}
+{%- assign _words = body | strip_html | number_of_words -%}
+{%- assign _ads = 0 -%}{%- assign _read = 0 -%}{%- assign _since = 0 -%}{%- assign _lead = 0 -%}
+{%- assign _need = _ad.first_after -%}
+{%- assign _chunks = body | split: "<h2" -%}
+{%- for _chunk in _chunks -%}
+  {%- if forloop.first -%}{%- assign _sec = _chunk -%}{%- else -%}{%- assign _sec = "<h2" | append: _chunk -%}{%- endif -%}
+  {%- assign _subs = _sec | split: "<h3" -%}
+  {%- for _sub in _subs -%}
+    {%- assign _break = true -%}
+    {%- if forloop.first -%}
+      {%- assign _html = _sub -%}
+      {%- if forloop.parentloop.first -%}{%- assign _break = false -%}{%- endif -%}
+    {%- else -%}
+      {%- assign _html = "<h3" | append: _sub -%}
+    {%- endif -%}
+    {%- if _break and show_ads -%}
+      {%- assign _left = _words | minus: _read -%}
+      {%- if _ads < _ad.max and _since >= _need and _left >= _ad.tail and _lead >= _ad.min_lead -%}
+        {% include ad.html unit="in-article" %}
+        {%- assign _ads = _ads | plus: 1 -%}
+        {%- assign _since = 0 -%}
+        {%- assign _need = _ad.gap -%}
+      {%- endif -%}
+    {%- endif -%}
+    {{ _html }}
+    {%- assign _n = _html | strip_html | number_of_words -%}
+    {%- assign _read = _read | plus: _n -%}
+    {%- assign _since = _since | plus: _n -%}
+    {%- assign _lead = _n -%}
+  {%- endfor -%}
+{%- endfor -%}

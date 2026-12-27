@@ -1,0 +1,31 @@
+{%- comment -%}
+  links: the lines (index.html) of the frameworks drawn from a book, or of the books a
+  framework's `source:` names, each once, in this page's language where it exists. The
+  source can list several titles with commas, and a title can hold a comma itself, so
+  whole titles are matched. Params: kind (what to look for), source or title (this page's).
+{%- endcomment -%}
+{%- assign links = "" | split: "" -%}
+{%- capture _me -%},{{ include.source | default: include.title | downcase | replace: ", ", "," | strip }},{%- endcapture -%}
+{%- unless _me == ",," -%}
+  {%- assign _mark = "¦" | append: include.kind | append: "¦" -%}
+  {%- assign _here = _mark | append: lang | append: "¦" -%}
+  {%- assign _seen = "" -%}
+  {%- for _pass in (1..2) -%}
+    {%- for _r in rows -%}
+      {%- unless _r contains _mark -%}{%- continue -%}{%- endunless -%}
+      {%- if _pass == 1 -%}{%- unless _r contains _here -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+      {%- assign _f = _r | split: "¦" -%}
+      {%- if include.kind == "book" -%}
+        {%- assign _it = _f[7] | downcase | replace: ", ", "," | strip | prepend: "," | append: "," -%}
+        {%- unless _me contains _it -%}{%- continue -%}{%- endunless -%}
+      {%- else -%}
+        {%- assign _it = _f[8] | downcase | replace: ", ", "," | strip | prepend: "," | append: "," -%}
+        {%- unless _it contains _me -%}{%- continue -%}{%- endunless -%}
+      {%- endif -%}
+      {%- assign _g = "|" | append: _f[3] | append: "|" -%}
+      {%- if _seen contains _g -%}{%- continue -%}{%- endif -%}
+      {%- assign _seen = _seen | append: _g -%}
+      {%- assign links = links | push: _r -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endunless -%}

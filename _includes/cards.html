@@ -1,0 +1,12 @@
+{%- comment -%}
+  The card of every book or framework, as the pages in one language show it, each after
+  "‖path¦". Cached; the heading level is filled in by card.html. Params: kind, lang.
+{%- endcomment -%}
+{%- assign lang = include.lang -%}{%- assign t = site.data.i18n[lang] -%}
+{%- for _cp in site.pages -%}
+  {%- assign _cd = _cp -%}
+  {%- if _cd.kind == include.kind -%}
+    ‖{{ _cd.path }}¦
+    {%- if include.kind == "book" -%}{%- include book-card.html doc=_cd -%}{%- else -%}{%- include framework-card.html doc=_cd -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}

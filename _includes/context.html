@@ -1,0 +1,21 @@
+{%- comment -%}
+  Variables every layout and include reads: lang, t (the words for that language),
+  root (that language's home: / or /id/), other_lang, and alts, every version of this
+  page (itself included) in the languages it exists in (alts.html). twin_url: this page in
+  the other language. rows, index_text: every page of the site (rows.html). thin: whether
+  this one stays out of the index (thin.html).
+{%- endcomment -%}
+{%- assign lang = page.language | default: site.default_lang -%}
+{%- unless site.languages contains lang -%}{%- assign lang = site.default_lang -%}{%- endunless -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == "en" -%}{%- assign other_lang = "id" -%}{%- else -%}{%- assign other_lang = "en" -%}{%- endif -%}
+{%- if lang == site.default_lang -%}{%- assign root = "/" -%}{%- else -%}{%- assign root = "/" | append: lang | append: "/" -%}{%- endif -%}
+{%- include rows.html -%}
+{%- include alts.html doc=page -%}
+{%- assign twin_url = nil -%}
+{%- for _a in alts -%}
+  {%- assign _f = _a | split: "¦" -%}
+  {%- if _f[0] == other_lang and _f[1] != page.url -%}{%- assign twin_url = _f[1] -%}{%- endif -%}
+{%- endfor -%}
+{%- include thin.html noindex=page.noindex layout=page.layout lists=page.lists language=lang -%}
+{%- assign show_ads = true -%}{%- if thin or page.ads == false -%}{%- assign show_ads = false -%}{%- endif -%}

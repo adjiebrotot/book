@@ -1,0 +1,6 @@
+{%- comment -%} One card (book-card.html or framework-card.html). Params: path, level (its heading, 3 unless said). {%- endcomment -%}
+{%- assign _ck = "‖" | append: include.path | append: "¦" -%}
+{%- assign _cb = all_cards | split: _ck -%}
+{%- assign _hl = include.level | default: 3 | prepend: "<h" | append: " " -%}
+{%- assign _hr = include.level | default: 3 | prepend: "</h" | append: ">" -%}
+{{ _cb[1] | split: "‖" | first | replace_first: "<h0 ", _hl | replace_first: "</h0>", _hr }}

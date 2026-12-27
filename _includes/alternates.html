@@ -1,0 +1,26 @@
+{%- comment -%}
+  hreflang links between a page's language versions, from `alts` (alts.html). A thin page
+  gets none and is left out of the others'. Params: url, format ("link" for <head>,
+  "xhtml" for the sitemap).
+{%- endcomment -%}
+{%- assign _ok = 0 -%}{%- assign _self = false -%}
+{%- for _a in alts -%}
+  {%- assign _f = _a | split: "¦" -%}
+  {%- if _f[2] == "false" -%}{%- assign _ok = _ok | plus: 1 -%}{%- if _f[1] == include.url -%}{%- assign _self = true -%}{%- endif -%}{%- endif -%}
+{%- endfor -%}
+{%- if _ok > 1 and _self -%}
+  {%- for _a in alts -%}
+    {%- assign _f = _a | split: "¦" -%}
+    {%- if _f[2] == "true" -%}{%- continue -%}{%- endif -%}
+    {%- if include.format == "xhtml" %}
+    <xhtml:link rel="alternate" hreflang="{{ _f[0] }}" href="{{ _f[1] | absolute_url }}"/>
+    {%- else %}
+  <link rel="alternate" hreflang="{{ _f[0] }}" href="{{ _f[1] | absolute_url }}">
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if include.format == "xhtml" %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ xdef_url | absolute_url }}"/>
+  {%- else %}
+  <link rel="alternate" hreflang="x-default" href="{{ xdef_url | absolute_url }}">
+  {%- endif -%}
+{%- endif -%}

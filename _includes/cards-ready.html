@@ -1,0 +1,5 @@
+{%- comment -%}
+  Gets the cards ready for card.html. Include it before anything else that computes: the
+  first page to ask builds the cards, and their variables land in that page.
+{%- endcomment -%}
+{%- capture all_cards -%}{%- include_cached cards.html kind="book" lang=lang -%}{%- include_cached cards.html kind="framework" lang=lang -%}{%- endcapture -%}
