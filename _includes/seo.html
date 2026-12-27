@@ -1,0 +1,23 @@
+{%- comment -%}
+  seo_title and seo_desc of this page, and seo_image, its social card. A page can set its
+  own with `seo_title:`, `description:` and `image:` in its front matter.
+{%- endcomment -%}
+{%- if page.kind == "book" -%}
+  {%- include summary.html doc=page -%}
+  {%- include fill.html s=t.book_seo_title doc=page -%}{%- assign seo_title = page.seo_title | default: filled -%}
+  {%- include fill.html s=t.book_seo_desc doc=page problem=short -%}{%- assign seo_desc = page.description | default: filled -%}
+{%- elsif page.kind == "framework" -%}
+  {%- include summary.html doc=page -%}
+  {%- if page.source and page.source != site.author.handle -%}{%- include fill.html s=t.framework_seo_title doc=page -%}{%- else -%}{%- include fill.html s=t.framework_own_seo_title doc=page -%}{%- endif -%}
+  {%- assign seo_title = page.seo_title | default: filled -%}
+  {%- assign seo_desc = page.description | default: long -%}
+{%- else -%}
+  {%- assign seo_title = page.seo_title | default: page.title | default: t.home_title -%}
+  {%- assign seo_desc = page.description | default: t.description -%}
+{%- endif -%}
+{%- include plain.html text=seo_title -%}{%- assign seo_title = plain -%}
+{%- include plain.html text=seo_desc -%}{%- assign seo_desc = plain | truncate: 300 -%}
+{%- comment -%} Over 60 characters a search result cuts the title, so a long one goes without the site's name. {%- endcomment -%}
+{%- capture _full -%}{{ seo_title }} | {{ site.title }}{%- endcapture -%}
+{%- if page.layout == "home" or _full.size > 60 -%}{%- assign head_title = seo_title -%}{%- else -%}{%- assign head_title = _full -%}{%- endif -%}
+{%- include og.html doc=page -%}

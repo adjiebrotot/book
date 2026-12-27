@@ -1,0 +1,5 @@
+{%- comment -%}
+  filled: a pattern of _data/i18n.yml with [title], [author], [year], [source] and
+  [problem] filled in. Params: s (the pattern), doc, problem.
+{%- endcomment -%}
+{%- assign filled = include.s | replace: "[title]", include.doc.title | replace: "[author]", include.doc.author | replace: "[year]", include.doc.year | replace: "[source]", include.doc.source | replace: "[problem]", include.problem -%}

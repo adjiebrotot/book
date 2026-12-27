@@ -1,0 +1,16 @@
+{%- comment -%}
+  Every page of the site as one line of text, read through rows.html. include_cached runs
+  this once per build: asking Jekyll for another page's front matter is slow (it matches
+  the globs in _config.yml again each time), so nothing that runs on every page may loop
+  over site.pages. Fields, in order: 0 path, 1 kind (book, framework, page), 2 language,
+  3 group, 4 url, 5 published, 6 updated, 7 title, 8 source, 9 genre, 10 author,
+  11 noindex, 12 layout, 13 lists. (`assign d = _ip` keeps the front matter it read.)
+{%- endcomment -%}
+{%- for _ip in site.pages -%}
+  {%- assign d = _ip -%}
+  {%- if d.kind or d.translation -%}
+    {%- include group.html doc=d -%}
+    {%- include dates.html doc=d -%}
+    ‖{{ d.path }}¦{{ d.kind | default: "page" }}¦{{ d.language }}¦{{ group }}¦{{ d.url }}¦{{ published | date: "%Y-%m-%d" }}¦{{ updated | date: "%Y-%m-%d" }}¦{{ d.title }}¦{{ d.source }}¦{{ d.genre }}¦{{ d.author }}¦{{ d.noindex }}¦{{ d.layout }}¦{{ d.lists }}¦.
+  {%- endif -%}
+{%- endfor -%}

@@ -1,0 +1,33 @@
+---
+layout: null
+---
+# {{ site.title }}
+
+> {{ site.data.i18n.en.tagline | capitalize }}. {{ site.data.i18n.en.description }}
+
+Author: {{ site.author.name }} ({{ site.author.alternate_name | join: ", " }}), an Indonesian {{ site.author.job_title | downcase }} and power system engineer at Mott MacDonald in Perth, Australia. Who the author is: {{ site.links.about }} (for LLMs: {{ site.links.home }}llms.txt).
+
+How to read a page: the main text holds the book's ideas, in the reviewer's own words. A box labelled "My opinion" (Indonesian: "Pendapat saya") is Adjie's view, not the book author's. A box labelled "Context" ("Konteks") is an example, event or calculation from outside the book. Quotations are marked as quotations. The summaries are independent and do not replace the books.
+
+Full text of every page, as plain text: {{ '/llms-full.txt' | absolute_url }}
+Feeds: {{ '/feed.xml' | absolute_url }} (English), {{ '/id/feed.xml' | absolute_url }} (Indonesian)
+
+{%- assign _kinds = "book,framework" | split: "," -%}
+{%- for _kind in _kinds %}
+## {% if _kind == "book" %}Book summaries{% else %}Frameworks (one core concept as one picture){% endif %}
+{% assign _docs = site.pages | where: "kind", _kind %}
+{%- for _lp in _docs -%}
+{%- assign d = _lp -%}
+{%- if d.noindex -%}{%- continue -%}{%- endif -%}
+{%- include summary.html doc=d -%}{%- include plain.html text=short %}
+- [{{ d.title }}]({{ d.url | absolute_url }}): {% if d.kind == "book" %}summary and review of the book by {{ d.author }}{% if d.year %} ({{ d.year }}){% endif %}. {% elsif d.source and d.source != site.author.handle %}from {{ d.source }}{% if d.author %} by {{ d.author }}{% endif %}. {% endif %}{{ plain }} (in {% if d.language == "id" %}Indonesian{% else %}English{% endif %}; Markdown: {{ site.markdown_source }}{{ d.path }})
+{%- endfor %}
+{%- if _docs.size == 0 %}
+- None yet.
+{%- endif %}
+{% endfor %}
+## Related sites
+
+- [Adjie Brotot Blog]({{ site.links.blog }}): personal finance, engineering and life between Perth and Jakarta. LLM guide: {{ site.links.blog }}llms.txt
+- [Adjie Brotools]({{ site.links.tools }}): free browser-based calculators. LLM guide: {{ site.links.tools }}llms.txt
+- [adjiebrotots.com]({{ site.links.home }}): personal site of {{ site.author.name }}

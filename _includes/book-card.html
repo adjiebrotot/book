@@ -1,0 +1,13 @@
+{%- comment -%} One book in a list, made once by cards.html and placed by card.html, which fills in the heading level (h0). Param: doc. {%- endcomment -%}
+{%- include summary.html doc=include.doc -%}
+{%- include html.html doc=include.doc -%}
+{%- assign _mins = doc_html | strip_html | number_of_words | divided_by: 200 | plus: 1 -%}
+<article class="card book-card"{% if include.doc.language != lang %} lang="{{ include.doc.language }}"{% endif %} data-genre="{{ include.doc.genre | escape }}" data-find="{{ include.doc.title | append: ' ' | append: include.doc.author | downcase | escape }}">
+  {% include cover.html doc=include.doc %}
+  <div class="card-text">
+    <h0 class="card-title"><a href="{{ include.doc.url }}"{% if include.doc.language != lang %} hreflang="{{ include.doc.language }}"{% endif %}>{{ include.doc.title }}</a></h0>
+    <p class="card-by">{{ include.doc.author }}{% if include.doc.year %} · {{ include.doc.year }}{% endif %}</p>
+    <p class="card-desc">{{ long }}</p>
+    <p class="card-meta">{% if include.doc.genre %}<span class="tag">{{ include.doc.genre }}</span>{% endif %}<span>{{ _mins }} {{ t.min_read }}</span>{% if include.doc.language != lang %}<span class="lang-chip">{{ site.data.i18n[include.doc.language].name }}</span>{% endif %}</p>
+  </div>
+</article>

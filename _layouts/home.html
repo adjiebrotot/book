@@ -1,0 +1,57 @@
+---
+layout: default
+---
+{%- include context.html -%}
+{%- include cards-ready.html -%}
+<div class="container home-intro">
+  <h1 class="brand-hero"><span class="brand-a">{{ site.brand_a }}</span> <span class="brand-b">{{ site.brand_b }}</span></h1>
+  <p class="hand-note">{{ t.tagline }}</p>
+  <p class="home-lede">{{ t.intro }}</p>
+</div>
+{% include pills.html %}
+<main id="main" class="container">
+  {%- include items.html kind="book" lang=lang -%}
+  {%- assign _total = items.size %}
+  <section aria-labelledby="latest-books">
+    <h2 id="latest-books" class="section-title">{{ t.books_latest }}</h2>
+    {%- if items.size > 0 %}
+    <div class="card-grid" data-kind="book">
+      {%- for _i in items limit: 9 -%}{%- assign _p = _i | split: "¦" | first %}
+      {% include card.html path=_p %}
+      {%- endfor %}
+    </div>
+    {%- if items.size > 9 %}<p><a class="more" href="{{ root }}books/">{{ t.books_all }} <span aria-hidden="true">→</span></a></p>{% endif %}
+    {%- else %}
+    <p class="empty">{{ t.none_books }}</p>
+    {%- endif %}
+  </section>
+  {%- if show_ads %}
+  {% include ad.html unit="display" %}
+  {%- endif %}
+  {%- include items.html kind="framework" lang=lang -%}
+  {%- assign _total = _total | plus: items.size %}
+  <section aria-labelledby="latest-frameworks">
+    <h2 id="latest-frameworks" class="section-title">{{ t.frameworks_latest }}</h2>
+    {%- if items.size > 0 %}
+    <div class="card-grid" data-kind="framework">
+      {%- for _i in items limit: 6 -%}{%- assign _p = _i | split: "¦" | first %}
+      {% include card.html path=_p %}
+      {%- endfor %}
+    </div>
+    {%- if items.size > 6 %}<p><a class="more" href="{{ root }}frameworks/">{{ t.frameworks_all }} <span aria-hidden="true">→</span></a></p>{% endif %}
+    {%- else %}
+    <p class="empty">{{ t.none_frameworks }}</p>
+    {%- endif %}
+  </section>
+  <section class="how" aria-labelledby="how">
+    <h2 id="how" class="section-title">{{ t.how_title }}</h2>
+    <div class="how-grid">
+      {%- for _q in t.how %}
+      <div class="how-item"><h3>{{ _q.q }}</h3><p>{{ _q.a }}</p></div>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- if show_ads and _total >= site.adsense.multiplex_min_items %}
+  {% include ad.html unit="multiplex" %}
+  {%- endif %}
+</main>

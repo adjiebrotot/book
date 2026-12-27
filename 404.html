@@ -1,0 +1,37 @@
+---
+layout: default
+permalink: /404.html
+noindex: true
+title: Page not found
+language: en
+---
+{%- assign en = site.data.i18n.en -%}{%- assign id = site.data.i18n.id -%}
+<main id="main" class="container lost">
+  <svg viewBox="0 0 320 130" aria-hidden="true">
+    <g stroke="var(--ink-line)" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="40" y="26" width="24" height="84" rx="2" fill="#0052CC"/><rect x="64" y="38" width="20" height="72" rx="2" fill="#1F7F63"/>
+      <rect x="84" y="18" width="28" height="92" rx="2" fill="#FFD28C"/><rect x="190" y="30" width="22" height="80" rx="2" fill="#A84D63"/>
+      <rect x="212" y="22" width="26" height="88" rx="2" fill="#7E3F99"/><rect x="238" y="42" width="20" height="68" rx="2" fill="#C6382F"/>
+      <path d="M20 110H300" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <text x="151" y="84" text-anchor="middle" font-weight="800" font-size="30" fill="var(--muted)">404</text>
+  </svg>
+  <p class="hand" data-id="{{ id.not_found_hand }}">{{ en.not_found_hand }}</p>
+  <h1 data-id="{{ id.not_found_heading }}">{{ en.not_found_heading }}</h1>
+  <p data-id="{{ id.not_found_lead }}">{{ en.not_found_lead }}</p>
+  <p class="lost-links">
+    <a class="btn-primary" href="/" data-id="{{ id.home }}">{{ en.home }}</a>
+    <a class="btn-secondary" href="/books/" data-id="{{ id.books }}">{{ en.books }}</a>
+    <a class="btn-secondary" href="/frameworks/" data-id="{{ id.frameworks }}">{{ en.frameworks }}</a>
+  </p>
+  <script>
+    /* GitHub Pages has one 404 page: an address under /id/ gets the Indonesian words. */
+    if (location.pathname.indexOf('/id/') === 0) {
+      document.documentElement.lang = 'id';
+      document.querySelectorAll('main [data-id]').forEach(function (el) {
+        el.textContent = el.dataset.id;
+        if (el.tagName === 'A') el.href = '/id' + el.getAttribute('href');
+      });
+    }
+  </script>
+</main>

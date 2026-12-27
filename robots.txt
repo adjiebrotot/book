@@ -1,0 +1,59 @@
+User-agent: *
+# Content signals (contentsignals.org): this site may be shown in search results, quoted in
+# AI answers, and used to train AI models. The same as the crawler list below allows.
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+# Search engine crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+# AI / LLM crawlers: summaries and frameworks are written to be indexed and cited
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+# LLM-readable site guide: https://book.adjiebrotots.com/llms.txt
+
+Sitemap: https://book.adjiebrotots.com/sitemap.xml

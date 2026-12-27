@@ -1,0 +1,144 @@
+# Adjie Brobooks: built by GitHub Pages' own Jekyll ("Deploy from
+# branch"), like the blog. Only plugins GitHub Pages ships are used, so there is
+# no build step to run: upload a Markdown file and it is a page.
+
+title: Adjie Brobooks
+# No GitHub Pages default theme (primer): every layout and style is our own.
+theme: null
+# The brand in the header, split like the blog's and the tool site's.
+brand_a: Adjie
+brand_b: Brobooks
+
+url: "https://book.adjiebrotots.com"
+baseurl: ""
+repository: adjiebrotot/book
+timezone: Australia/Perth
+
+languages: [en, id]
+default_lang: en
+
+author:
+  # One @id for the person across www, tool, blog and book, so search engines
+  # and answer engines join them into one entity. Keep in step with the blog.
+  id: "https://www.adjiebrotots.com/#person"
+  name: Adjie Brotosukmono
+  alternate_name: [Adjie, Harso Adjie Brotosukmono, Adjie Brotot, adjiebrotot]
+  url: "https://www.adjiebrotots.com/"
+  image: "https://www.adjiebrotots.com/assets/img/adjie.jpg"
+  job_title: Senior Economics Consultant
+  works_for: { name: Mott MacDonald, url: "https://www.mottmac.com/" }
+  alumni_of: { name: Institut Teknologi Bandung, alternate_name: ITB, url: "https://www.itb.ac.id/" }
+  nationality: Indonesia
+  same_as:
+    - "https://www.linkedin.com/in/adjiebrotot/"
+    - "https://www.instagram.com/adjiebrotot/"
+    - "https://github.com/adjiebrotot"
+    - "https://www.youtube.com/c/adjiebrotots"
+  # `source:` of a framework that is Adjie's own idea, not a book's.
+  handle: adjiebrotot
+
+links:
+  home: "https://www.adjiebrotots.com/"
+  about: "https://www.adjiebrotots.com/about/"
+  blog: "https://blog.adjiebrotots.com/"
+  tools: "https://tool.adjiebrotots.com/"
+  privacy: "https://tool.adjiebrotots.com/privacy/"   # covers this site too; the Indonesian page is privacy/id/
+
+# The Markdown behind each page, offered to AI readers (head.html, llms.txt).
+markdown_source: "https://raw.githubusercontent.com/adjiebrotot/book/main/"
+
+# Social card of a page that has none of its own in assets/img/og/ (_build/prepare.mjs).
+default_image: /assets/img/og/book.jpg
+
+# Google Tag Manager container (GTM-XXXXXXX). Empty: no analytics on the site.
+gtm: ""
+
+# The same Markdown as GitHub shows, so a page looks right in both places. (kramdown,
+# the blog's, does not read Markdown inside the HTML boxes a summary uses.)
+markdown: CommonMarkGhPages
+commonmark:
+  options: [UNSAFE, FOOTNOTES]   # UNSAFE keeps the boxes and pictures, which are HTML; only Adjie uploads here
+  extensions: [table, strikethrough, autolink, tagfilter]
+highlighter: rouge
+permalink: pretty
+
+# Google AdSense, this site's own units. The loader is in head.html. Nothing here
+# shows on a page without content, or on one with `ads: false` in its front matter.
+#
+#   display     home (between the two lists), list pages, after a framework
+#   in_article  inside a page, at a section break (before an h2 or h3), by word
+#               count: first after `first_after` words, then at least `gap` words
+#               apart, never with fewer than `tail` words left, never right under a
+#               heading (`min_lead` words before the break), at most `max` a page
+#   multiplex   once after a book summary, and on the home page once it lists at
+#               least `multiplex_min_items` pages
+#   in_feed     only balances a list's uneven last row, never among the cards: one
+#               tile across its empty cells, the first unit tried first, the next
+#               only when AdSense leaves a tile unfilled (site.js)
+adsense:
+  client: ca-pub-8730116101825381
+  display_slot: "2553648045"
+  in_article_slot: "2362076351"
+  multiplex_slot: "7074989161"
+  multiplex_min_items: 6
+  first_after: 350
+  gap: 600
+  tail: 300
+  min_lead: 60
+  max: 5
+  in_feed:
+    book:
+      - { slot: "8125538926", key: "-fb+5w+4e-db+86" }  # image on the side, the shape of a book card
+      - { slot: "6812457256", key: "-gw-3+1f-3d+2z" }   # text only
+    framework:
+      - { slot: "6301321367", key: "-6t+ed+2i-1n-4w" }  # image above, the shape of a framework card
+      - { slot: "6812457256", key: "-gw-3+1f-3d+2z" }   # text only
+
+plugins:
+  - jekyll-include-cache   # include_cached: the lists and cards are made once per build, not once per page
+  - jekyll-redirect-from   # keeps an old address alive: redirect_from: [/books/old-slug/]
+
+# GitHub Pages switches these on by itself. Here only a file with front matter is a page.
+optional_front_matter: { enabled: false }
+readme_index: { enabled: false }
+titles_from_headings: { enabled: false }
+# Links between the .md files ([...](README.id.md), ../books/<slug>/README.md) become the pages' addresses.
+relative_links: { enabled: true }
+
+# Where an uploaded file goes. Its address follows its folder or file name, and is permanent.
+defaults:
+  - scope: { path: "books/*/README.md" }
+    values: { kind: book, layout: book, language: en, permalink: "/:path/" }
+  - scope: { path: "books/*/README.id.md" }
+    values: { kind: book, layout: book, language: id, permalink: "/id/:path/" }
+  - scope: { path: "books/*/README.en.md" }
+    values: { kind: book, layout: book, language: en, permalink: "/en/:path/" }
+  - scope: { path: "frameworks/*.md" }
+    values: { kind: framework, layout: framework, language: en, permalink: "/frameworks/:basename/" }
+  - scope: { path: "frameworks/id/*.md" }
+    values: { kind: framework, layout: framework, language: id, permalink: "/id/frameworks/:basename/" }
+  - scope: { path: "pages/en" }
+    values: { language: en }
+  - scope: { path: "pages/id" }
+    values: { language: id }
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - .bundle
+  - .jekyll-cache
+  # Working files of the book-summary repo, in case a whole folder is uploaded.
+  - books/*/review-kit*
+  - books/*/figures
+  - frameworks/figures
+  - frameworks/README.md
+  - books/README.md
+  - "*.epub"
+  - "*.pdf"
+  - "*.mobi"
+  - "*.azw*"
+  - "*.docx"

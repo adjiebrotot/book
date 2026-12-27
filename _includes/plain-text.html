@@ -1,0 +1,29 @@
+{%- comment -%}
+  A page's rendered HTML as tidy plain text for llms-full.txt: headings marked, boxes
+  labelled, a picture as its description, one blank line between blocks. Param: html.
+{%- endcomment -%}
+{%- capture _br %}
+{% endcapture -%}
+{%- assign _tx = include.html -%}
+{%- comment -%} The language link on the first line is for GitHub. {%- endcomment -%}
+{%- assign _lead = _tx | split: "<h1" | first -%}{%- assign _leadt = _lead | strip_html | strip -%}
+{%- if _tx contains "<h1" and _lead contains "<a " and _leadt.size < 60 -%}{%- assign _tx = _tx | remove_first: _lead -%}{%- endif -%}
+{%- assign _pics = _tx | split: "<picture>" -%}
+{%- capture _tx -%}
+  {%- for _p in _pics -%}
+    {%- if forloop.first -%}{{ _p }}{%- continue -%}{%- endif -%}
+    {%- assign _in = _p | split: "</picture>" | first -%}
+    {%- assign _al = _in | split: 'alt="' -%}
+<p>[Picture: {{ _al[1] | split: '"' | first }}]</p>{{ _p | remove_first: _in | remove_first: "</picture>" }}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign _t2 = _br | append: "### <h1 " -%}{%- assign _t3 = _br | append: "#### <h2 " -%}{%- assign _t4 = _br | append: "##### <h3 " -%}
+{%- assign _li = _br | append: "- " -%}{%- assign _bx = _br | append: "[Box] " -%}
+{%- assign _tx = _tx | replace: _br, " " | replace: '<tr><th align="left">', _bx | replace: "<h1 ", _t2 | replace: "<h2 ", _t3 | replace: "<h3 ", _t4 | replace: "</h1>", _br | replace: "</h2>", _br | replace: "</h3>", _br | replace: "</p>", _br | replace: "<li>", _li | replace: "</li>", _br | replace: "</tr>", _br | replace: "</td>", " | " | replace: "</th>", " | " | replace: "<br />", _br | replace: "</blockquote>", _br | strip_html | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&amp;", "&" -%}
+{%- assign _lines = _tx | split: _br -%}
+{%- for _l in _lines -%}
+  {%- assign _o = _l | normalize_whitespace -%}
+  {%- if _o != "" and _o != "|" %}{{ _o }}
+
+{% endif -%}
+{%- endfor -%}

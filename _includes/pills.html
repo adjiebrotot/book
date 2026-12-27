@@ -1,0 +1,12 @@
+{%- comment -%} The pills on the home and list pages: the two sections, then the languages. {%- endcomment -%}
+<nav class="container cat-nav" aria-label="{{ t.contents }}">
+  <ul>
+    <li><a href="{{ root }}"{% if page.layout == "home" %} aria-current="page"{% endif %}>{{ t.all }}</a></li>
+    <li><a href="{{ root }}books/"{% if page.lists == "book" %} aria-current="page"{% endif %}>{{ t.books }}</a></li>
+    <li><a href="{{ root }}frameworks/"{% if page.lists == "framework" %} aria-current="page"{% endif %}>{{ t.frameworks }}</a></li>
+    {%- for _l in site.languages %}
+    {%- if _l == lang -%}{%- assign _v = page.url -%}{%- else -%}{%- assign _v = twin_url -%}{%- endif %}
+    <li{% if forloop.first %} class="lang-filter"{% endif %}><a href="{{ _v }}" hreflang="{{ _l }}" lang="{{ _l }}"{% if _l == lang %} aria-current="page"{% endif %}>{{ site.data.i18n[_l].name }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>

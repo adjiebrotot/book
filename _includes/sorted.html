@@ -1,0 +1,33 @@
+{%- comment -%}
+  The lines of index.html for one list, joined again: every book or framework once, in
+  this language where it exists, else in the one it was written in. Newest first (a page
+  not dated yet counts as new), then by title. Cached: use items.html. Params: kind, lang.
+{%- endcomment -%}
+{%- include rows.html -%}
+{%- assign _mark = "¦" | append: include.kind | append: "¦" -%}
+{%- assign _here = _mark | append: include.lang | append: "¦" -%}
+{%- assign _seen = "" -%}
+{%- assign _keys = "" | split: "" -%}
+{%- assign _dates = "" | split: "" -%}
+{%- for _pass in (1..2) -%}
+  {%- for _r in rows -%}
+    {%- unless _r contains _mark -%}{%- continue -%}{%- endunless -%}
+    {%- if _pass == 1 -%}{%- unless _r contains _here -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+    {%- assign _f = _r | split: "¦" -%}
+    {%- assign _g = "|" | append: _f[3] | append: "|" -%}
+    {%- if _seen contains _g -%}{%- continue -%}{%- endif -%}
+    {%- assign _seen = _seen | append: _g -%}
+    {%- assign _day = _f[5] -%}{%- if _day == "" -%}{%- assign _day = "9999-12-31" -%}{%- endif -%}
+    {%- capture _k -%}{{ _day }}¦{{ _f[7] | downcase }}‖{{ _r }}{%- endcapture -%}
+    {%- assign _keys = _keys | push: _k -%}
+    {%- assign _dates = _dates | push: _day -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign _keys = _keys | sort -%}
+{%- assign _dates = _dates | uniq | sort | reverse -%}
+{%- for _dt in _dates -%}
+  {%- for _k in _keys -%}
+    {%- assign _kd = _k | slice: 0, 10 -%}
+    {%- if _kd == _dt -%}‖{{ _k | split: "‖" | last }}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}

@@ -1,0 +1,24 @@
+{%- comment -%}
+  alts: every version of a page, itself included, as "language¦url¦true or false (thin)",
+  for hreflang and the language switch; xdef_url: the one for every other language
+  (English, else the original). Param: doc.
+{%- endcomment -%}
+{%- include group.html doc=include.doc -%}
+{%- assign alts = "" | split: "" -%}
+{%- assign xdef_url = nil -%}
+{%- if group != "" -%}
+  {%- for _l in site.languages -%}
+    {%- assign _tok = "¦" | append: _l | append: "¦" | append: group | append: "¦" -%}
+    {%- for _r in rows -%}
+      {%- if _r contains _tok -%}
+        {%- assign _f = _r | split: "¦" -%}
+        {%- assign _x1 = _f[11] -%}{%- assign _x2 = _f[12] -%}{%- assign _x3 = _f[13] -%}
+        {%- include thin.html noindex=_x1 layout=_x2 lists=_x3 language=_l -%}
+        {%- capture _alt -%}{{ _l }}¦{{ _f[4] }}¦{{ thin }}{%- endcapture -%}
+        {%- assign alts = alts | push: _alt -%}
+        {%- if xdef_url == nil or _l == site.default_lang -%}{%- assign xdef_url = _f[4] -%}{%- endif -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endif -%}

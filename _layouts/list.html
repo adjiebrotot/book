@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- include context.html -%}
+{%- include cards-ready.html -%}
+{%- include items.html kind=page.lists lang=lang -%}
+{%- if page.lists == "book" -%}
+  {%- assign _name = t.books -%}{%- assign _desc = t.books_desc -%}{%- assign _none = t.none_books -%}
+{%- else -%}
+  {%- assign _name = t.frameworks -%}{%- assign _desc = t.frameworks_desc -%}{%- assign _none = t.none_frameworks -%}
+{%- endif -%}
+{% include pills.html %}
+<main id="main" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol><li><a href="{{ root }}">{{ t.home }}</a></li><li aria-current="page">{{ _name }}</li></ol>
+  </nav>
+  <h1 class="page-title">{{ _name }}</h1>
+  <p class="page-desc">{{ _desc }}</p>
+  {%- if items.size > 0 %}
+  {%- comment -%} site.js shows the search box and the genres once a list is long enough to need them. {%- endcomment %}
+  <div class="list-tools" hidden>
+    <input type="search" id="find" placeholder="{{ t.search }}" aria-label="{{ t.search }}" autocomplete="off">
+    <div class="genres" role="group" aria-label="{{ t.filter_label }}" data-all="{{ t.filter_all }}"></div>
+  </div>
+  <div class="card-grid" data-kind="{{ page.lists }}">
+    {%- for _i in items -%}{%- assign _p = _i | split: "¦" | first %}
+    {% include card.html path=_p level=2 %}
+    {%- endfor %}
+  </div>
+  <p class="empty" id="find-none" hidden>{{ t.search_none }}</p>
+  {%- else %}
+  <p class="empty">{{ _none }}</p>
+  {%- endif %}
+  {%- if show_ads %}
+  {% include ad.html unit="display" %}
+  {%- endif %}
+</main>

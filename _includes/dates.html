@@ -1,0 +1,7 @@
+{%- comment -%}
+  published and updated of a page: its own front matter (date:, last_modified_at:), else
+  _data/content.json, which _build/prepare.mjs keeps. nil when neither knows. Param: doc.
+{%- endcomment -%}
+{%- assign _dd = site.data.content[include.doc.path] -%}
+{%- assign published = include.doc.date | default: _dd.published | default: nil -%}
+{%- assign updated = include.doc.last_modified_at | default: _dd.updated | default: published -%}

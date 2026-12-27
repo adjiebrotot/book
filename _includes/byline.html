@@ -1,0 +1,16 @@
+{%- comment -%} Who wrote the page, when, and how long it reads. Params: words, label. {%- endcomment -%}
+{%- include dates.html doc=page -%}
+<p class="byline">
+  <span>{{ include.label }} <a rel="author" href="{{ site.links.about }}">{{ site.author.name }}</a></span>
+  {%- if published %}
+  <span aria-hidden="true">·</span>
+  <span>{{ t.published }} <time datetime="{{ published | date: '%Y-%m-%d' }}">{% include date.html date=published lang=lang %}</time></span>
+  {%- assign _pd = published | date: "%Y-%m-%d" -%}{%- assign _ud = updated | date: "%Y-%m-%d" -%}
+  {%- if _ud != _pd %}
+  <span aria-hidden="true">·</span>
+  <span>{{ t.updated }} <time datetime="{{ _ud }}">{% include date.html date=updated lang=lang %}</time></span>
+  {%- endif %}
+  {%- endif %}
+  <span aria-hidden="true">·</span>
+  <span>{{ include.words | divided_by: 200 | plus: 1 }} {{ t.min_read }}</span>
+</p>

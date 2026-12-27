@@ -1,0 +1,47 @@
+{%- comment -%} The Atom feed of one language: its book summaries and frameworks, newest first. Param: lang. {%- endcomment -%}
+{%- assign _l = include.lang -%}
+{%- assign t = site.data.i18n[_l] -%}{%- assign lang = _l -%}
+{%- if _l == site.default_lang -%}{%- assign root = "/" -%}{%- else -%}{%- assign root = "/" | append: _l | append: "/" -%}{%- endif -%}
+{%- include rows.html -%}
+{%- comment -%} Both kinds together, newest first. {%- endcomment -%}
+{%- assign _order = "" | split: "" -%}
+{%- for _r in rows -%}
+  {%- assign _f = _r | split: "¦" -%}
+  {%- if _f[1] == "page" or _f[2] != _l or _f[11] == "true" or _f[0] == nil -%}{%- continue -%}{%- endif -%}
+  {%- assign _day = _f[5] -%}{%- if _day == "" -%}{%- assign _day = site.time | date: "%Y-%m-%d" -%}{%- endif -%}
+  {%- capture _k -%}{{ _day }}|{{ _f[0] }}{%- endcapture -%}
+  {%- assign _order = _order | push: _k -%}
+{%- endfor -%}
+{%- assign _order = _order | sort | reverse -%}
+{%- assign _latest = site.time -%}
+{%- for _k in _order limit: 1 -%}{%- assign _latest = _k | split: "|" | first -%}{%- endfor -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ _l }}">
+  <title>{{ site.title | xml_escape }} ({{ t.name }})</title>
+  <subtitle>{{ t.tagline | capitalize | xml_escape }}. {{ t.description | xml_escape }}</subtitle>
+  <link href="{{ root | append: 'feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ root | absolute_url }}" rel="alternate" type="text/html" hreflang="{{ _l }}"/>
+  <id>{{ root | append: 'feed.xml' | absolute_url }}</id>
+  <updated>{{ _latest | date_to_xmlschema }}</updated>
+  <author><name>{{ site.author.name | xml_escape }}</name><uri>{{ site.author.url }}</uri></author>
+  <icon>{{ '/assets/img/logo.png' | absolute_url }}</icon>
+  {%- for _k in _order limit: 20 %}
+  {%- assign _pth = _k | split: "|" | last -%}
+  {%- assign _fp = site.pages | where: "path", _pth | first -%}{%- assign d = _fp -%}
+  {%- include dates.html doc=d -%}
+  {%- include summary.html doc=d -%}
+  {%- if d.kind == "book" -%}{%- include fill.html s=t.book_seo_title doc=d -%}{%- else -%}{%- assign filled = d.title -%}{%- endif -%}
+  {%- include html.html doc=d -%}
+  {%- include body.html html=doc_html path=d.path %}
+  <entry>
+    <title>{{ filled | xml_escape }}</title>
+    <link href="{{ d.url | absolute_url }}" rel="alternate" type="text/html"/>
+    <id>{{ d.url | absolute_url }}</id>
+    <published>{{ published | default: site.time | date_to_xmlschema }}</published>
+    <updated>{{ updated | default: site.time | date_to_xmlschema }}</updated>
+    <category term="{{ d.kind }}" label="{% if d.kind == 'book' %}{{ t.books }}{% else %}{{ t.frameworks }}{% endif %}"/>
+    <summary type="html">{{ long | xml_escape }}</summary>
+    <content type="html" xml:base="{{ d.url | absolute_url }}">{{ body | xml_escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>
