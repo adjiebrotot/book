@@ -8,7 +8,6 @@ en:
   tagline: "ideas that shape my mind"
   home_title: "Adjie Brobooks: Book Summaries and Frameworks"
   description: "Book summaries and frameworks by Adjie Brotosukmono: one page per book, with a mindmap, the key terms, every chapter in short and a personal take in its own box."
-  intro: "Each book is one page: a book card, a mindmap, the author's key terms and the idea of every chapter in short. What I think of it sits in a box of its own."
   skip: Skip to content
   home: Home
   all: All
@@ -105,7 +104,6 @@ id:
   tagline: "gagasan yang membentuk cara berpikir saya"
   home_title: "Adjie Brobooks: Ringkasan Buku dan Framework"
   description: "Ringkasan buku dan framework oleh Adjie Brotosukmono: satu halaman per buku, lengkap dengan peta pikiran, istilah kunci, inti setiap bab, dan pendapat pribadi."
-  intro: "Setiap buku dirangkum dalam satu halaman yang berisi kartu buku, peta pikiran, istilah kunci dari penulisnya, dan inti gagasan setiap bab. Pendapat saya ada di kotak terpisah."
   skip: Langsung ke konten
   home: Beranda
   all: Semua
